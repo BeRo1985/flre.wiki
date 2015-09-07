@@ -1,4 +1,21 @@
 
+**************************
+#Split
+
+    var SplittedStrings:TFLREStrings;
+
+    FLREInstance:=TFLRE.Create('\s+',[]);
+    try
+     if FLREInstance.Split('Hello world    this is a test',SplittedStrings) then begin
+      for i:=0 to length(SplittedStrings)-1 do begin
+       writeln(SplittedStrings[i]);
+      end;
+     end;
+    finally
+     SetLength(SplittedStrings,0);
+     FLREInstance.Free;
+    end;
+
 **********************
 #ReplaceCall
 
