@@ -1,5 +1,25 @@
 
 **************************
+#ExtractAll
+
+    var MultiExtractions:TFLREMultiStrings;
+
+    FLREInstance:=TFLRE.Create('(\w+)\s(\w+)',[]);
+    try
+     if FLREInstance.ExtractAll('Word pair - Pair Words',MultiExtractions) then begin
+      for i:=0 to length(MultiExtractions)-1 do begin
+       for j:=0 to length(MultiExtractions[i])-1 do begin
+        write('"',MultiExtractions[i,j],'" ');
+       end;
+       writeln;
+      end;
+     end;
+     SetLength(MultiExtractions,0);
+    finally
+     FLREInstance.Free;
+    end;
+
+**************************
 #Split
 
     var SplittedStrings:TFLREStrings;
